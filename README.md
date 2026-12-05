@@ -1,3 +1,11 @@
+<h1 align="center">NEW LINKS - SKID SOLUTIONS GIT</h1>
+<h2 align="center">
+  All repositories: <a href="https://git.skidsolutions.xyz/Skid-Technology">https://git.skidsolutions.xyz/Skid-Technology</a><br>
+  This repository: <a href="https://git.skidsolutions.xyz/Skid-Technology/OpenSlinky">https://git.skidsolutions.xyz/Skid-Technology/OpenSlinky</a>
+</h2>
+
+<hr>
+
 <p align="center">
   <img src="assets/ss.png" alt="Open Slinky Banner" width="350" />
   <br>
