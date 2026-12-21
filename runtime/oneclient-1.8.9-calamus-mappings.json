@@ -1,0 +1,93 @@
+{
+  "runtime": "OneClient 1.8.9",
+  "namespace": "Calamus intermediary",
+  "jar": "C:\\Users\\Mohamed\\AppData\\Roaming\\PrismLauncher\\instances\\OneClient 1.8.9\\minecraft\\.fabric\\remappedJars\\minecraft-1.8.9-0.20.1\\client-intermediary.jar",
+  "jar_sha256": "9946e0eefa255bd275092350efabd5130fdcae1089b7fee7b2e46e9dddebcb24",
+  "generated_at_utc": "2026-12-21T12:54:36Z",
+  "class_count": 2507,
+  "required_mappings": 9,
+  "missing_required_mappings": 0,
+  "mappings": [
+    {
+      "kind": "field",
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "f_28396371",
+      "descriptor": "Lnet/minecraft/unmapped/C_57778754;",
+      "capability": "player",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "field",
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "f_70816363",
+      "descriptor": "Lnet/minecraft/unmapped/C_85740840;",
+      "capability": "current_screen",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "field",
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "f_58088711",
+      "descriptor": "Lnet/minecraft/unmapped/C_76792751;",
+      "capability": "game_settings",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "field",
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "f_50256989",
+      "descriptor": "Lnet/minecraft/unmapped/C_49760106;",
+      "capability": "mouse_helper",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/client/Minecraft",
+      "name": "m_67975642",
+      "descriptor": "()V",
+      "capability": "tick",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/unmapped/C_03140863",
+      "name": "m_08357947",
+      "descriptor": "(FJ)V",
+      "capability": "render",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/unmapped/C_49760106",
+      "name": "m_33715851",
+      "descriptor": "()V",
+      "capability": "mouse",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/unmapped/C_85740840",
+      "name": "m_30778170",
+      "descriptor": "(Lnet/minecraft/unmapped/C_85125467;)V",
+      "capability": "gui_input",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/unmapped/C_67645866",
+      "name": "m_41805697",
+      "descriptor": "()V",
+      "capability": "controls_init",
+      "required": true,
+      "verification": "present"
+    }
+  ]
+}

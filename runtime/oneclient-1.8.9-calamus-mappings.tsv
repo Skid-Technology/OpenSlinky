@@ -1,0 +1,10 @@
+kind	owner	name	descriptor	capability	required	verification
+field	net/minecraft/client/Minecraft	f_28396371	Lnet/minecraft/unmapped/C_57778754;	player	True	present
+field	net/minecraft/client/Minecraft	f_70816363	Lnet/minecraft/unmapped/C_85740840;	current_screen	True	present
+field	net/minecraft/client/Minecraft	f_58088711	Lnet/minecraft/unmapped/C_76792751;	game_settings	True	present
+field	net/minecraft/client/Minecraft	f_50256989	Lnet/minecraft/unmapped/C_49760106;	mouse_helper	True	present
+method	net/minecraft/client/Minecraft	m_67975642	()V	tick	True	present
+method	net/minecraft/unmapped/C_03140863	m_08357947	(FJ)V	render	True	present
+method	net/minecraft/unmapped/C_49760106	m_33715851	()V	mouse	True	present
+method	net/minecraft/unmapped/C_85740840	m_30778170	(Lnet/minecraft/unmapped/C_85125467;)V	gui_input	True	present
+method	net/minecraft/unmapped/C_67645866	m_41805697	()V	controls_init	True	present
