@@ -1,6 +1,37 @@
 cmake_minimum_required(VERSION 3.20)
 project(slinky LANGUAGES C CXX)
 
+option(OPENSLINKY_ENABLE_ONECLIENT "Build and verify the OneClient Calamus runtime gate" ON)
+option(OPENSLINKY_ENABLE_RUNTIME_MAPPING_GENERATION "Regenerate the OneClient mapping manifest during the build" ON)
+set(OPENSLINKY_ONECLIENT_RUNTIME_JAR "" CACHE FILEPATH "Authoritative OneClient client-intermediary.jar")
+
+if(OPENSLINKY_ENABLE_ONECLIENT AND NOT OPENSLINKY_ONECLIENT_RUNTIME_JAR)
+    if(DEFINED ENV{APPDATA})
+        set(_openslinky_default_jar "$ENV{APPDATA}/PrismLauncher/instances/OneClient 1.8.9/minecraft/.fabric/remappedJars/minecraft-1.8.9-0.20.1/client-intermediary.jar")
+        if(EXISTS "${_openslinky_default_jar}")
+            set(OPENSLINKY_ONECLIENT_RUNTIME_JAR "${_openslinky_default_jar}" CACHE FILEPATH "Authoritative OneClient client-intermediary.jar" FORCE)
+        endif()
+    endif()
+endif()
+
+if(OPENSLINKY_ENABLE_ONECLIENT)
+    if(NOT OPENSLINKY_ONECLIENT_RUNTIME_JAR OR NOT EXISTS "${OPENSLINKY_ONECLIENT_RUNTIME_JAR}")
+        message(FATAL_ERROR "OneClient support is enabled, but OPENSLINKY_ONECLIENT_RUNTIME_JAR does not point to client-intermediary.jar")
+    endif()
+    if(OPENSLINKY_ENABLE_RUNTIME_MAPPING_GENERATION)
+        find_package(Python3 COMPONENTS Interpreter REQUIRED)
+        set(OPENSLINKY_MAPPING_JSON "${CMAKE_BINARY_DIR}/runtime/oneclient-1.8.9-calamus-mappings.json")
+        add_custom_command(
+            OUTPUT "${OPENSLINKY_MAPPING_JSON}" "${CMAKE_BINARY_DIR}/runtime/oneclient-1.8.9-calamus-mappings.tsv"
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/runtime"
+            COMMAND ${Python3_EXECUTABLE} "${CMAKE_SOURCE_DIR}/tools/generate_oneclient_calamus_mappings.py"
+                    --jar "${OPENSLINKY_ONECLIENT_RUNTIME_JAR}" --out "${OPENSLINKY_MAPPING_JSON}"
+            DEPENDS "${CMAKE_SOURCE_DIR}/tools/generate_oneclient_calamus_mappings.py" "${OPENSLINKY_ONECLIENT_RUNTIME_JAR}"
+            VERBATIM)
+        add_custom_target(oneclient_runtime_mappings ALL DEPENDS "${OPENSLINKY_MAPPING_JSON}" "${CMAKE_BINARY_DIR}/runtime/oneclient-1.8.9-calamus-mappings.tsv")
+    endif()
+endif()
+
 # clang-cl + lld-link without a Windows SDK: CMake still wants a manifest tool for the DLL link step. LLVM ships
 # llvm-mt, which takes the same arguments as mt.exe; without it the build fails after all objects are compiled.
 if(WIN32 AND NOT CMAKE_MT)
