@@ -3,9 +3,9 @@
   "namespace": "Calamus intermediary",
   "jar": "C:\\Users\\Mohamed\\AppData\\Roaming\\PrismLauncher\\instances\\OneClient 1.8.9\\minecraft\\.fabric\\remappedJars\\minecraft-1.8.9-0.20.1\\client-intermediary.jar",
   "jar_sha256": "9946e0eefa255bd275092350efabd5130fdcae1089b7fee7b2e46e9dddebcb24",
-  "generated_at_utc": "2026-12-21T12:54:36Z",
+  "generated_at_utc": "2026-12-21T12:56:00Z",
   "class_count": 2507,
-  "required_mappings": 9,
+  "required_mappings": 14,
   "missing_required_mappings": 0,
   "mappings": [
     {
@@ -86,6 +86,51 @@
       "name": "m_41805697",
       "descriptor": "()V",
       "capability": "controls_init",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/unmapped/C_23708450",
+      "name": "m_57566831",
+      "descriptor": "(IZ)V",
+      "capability": "key_set_state",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/unmapped/C_23708450",
+      "name": "m_70603120",
+      "descriptor": "()Z",
+      "capability": "key_is_down",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/unmapped/C_23708450",
+      "name": "m_31350030",
+      "descriptor": "()I",
+      "capability": "key_code",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/unmapped/C_23708450",
+      "name": "m_37810647",
+      "descriptor": "()Z",
+      "capability": "key_pressed",
+      "required": true,
+      "verification": "present"
+    },
+    {
+      "kind": "method",
+      "owner": "net/minecraft/unmapped/C_23708450",
+      "name": "m_48437315",
+      "descriptor": "(I)V",
+      "capability": "key_tick",
       "required": true,
       "verification": "present"
     }

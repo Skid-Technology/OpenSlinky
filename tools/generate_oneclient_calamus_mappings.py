@@ -39,6 +39,11 @@ CRITICAL = [
     Spec("method", "net/minecraft/unmapped/C_49760106", "m_33715851", "()V", "mouse", True),
     Spec("method", "net/minecraft/unmapped/C_85740840", "m_30778170", "(Lnet/minecraft/unmapped/C_85125467;)V", "gui_input", True),
     Spec("method", "net/minecraft/unmapped/C_67645866", "m_41805697", "()V", "controls_init", True),
+    Spec("method", "net/minecraft/unmapped/C_23708450", "m_57566831", "(IZ)V", "key_set_state", True),
+    Spec("method", "net/minecraft/unmapped/C_23708450", "m_70603120", "()Z", "key_is_down", True),
+    Spec("method", "net/minecraft/unmapped/C_23708450", "m_31350030", "()I", "key_code", True),
+    Spec("method", "net/minecraft/unmapped/C_23708450", "m_37810647", "()Z", "key_pressed", True),
+    Spec("method", "net/minecraft/unmapped/C_23708450", "m_48437315", "(I)V", "key_tick", True),
 ]
 
 
